@@ -6,18 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     :root{
-      --primary:#0b1e4b;      /* blu scuro */
-      --accent:#8b5cf6;       /* viola chiaro */
-      --accent-2:#a78bfa;     /* viola pastello */
-      --text:#ffffff;         /* scritte bianche */
+      --primary:#0b1e4b;
+      --accent:#8b5cf6;
+      --accent-2:#a78bfa;
+      --text:#ffffff;
       --muted:#cfd6ff;
       --surface:rgba(255,255,255,0.08);
       --surface-2:rgba(255,255,255,0.12);
       --border:rgba(255,255,255,0.18);
       --shadow:0 10px 30px rgba(0,0,0,0.35);
     }
-
-    /* BACKGROUND */
     body {
       margin:0; color:var(--text);
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -27,107 +25,44 @@
         linear-gradient(160deg, #0b1e4b 0%, #121b3a 45%, #1b1344 80%);
       min-height:100vh;
     }
-
-    /* CONTAINER */
     .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 18px 80px; }
-    .header {
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-      margin-bottom: 18px;
-    }
-    .brand {
-      display:flex; align-items:center; gap:14px;
-    }
-    .logo {
-      width:44px; height:44px; border-radius:10px;
-      background:linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: var(--shadow);
-    }
+    .header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 18px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .logo { width:44px; height:44px; border-radius:10px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: var(--shadow); }
     .brand h1 {
-      margin:0; font-size: 22px; letter-spacing: 0.5px; font-weight: 800;
-      text-transform: uppercase;
+      margin:0; font-size: 22px; letter-spacing: 0.5px; font-weight: 800; text-transform: uppercase;
       background: linear-gradient(90deg, #fff, #c3b8ff);
       -webkit-background-clip:text; background-clip:text; color: transparent;
       text-shadow: 0 2px 18px rgba(139,92,246,0.25);
     }
-    .badge {
-      background:linear-gradient(135deg, var(--accent), var(--accent-2));
-      color:#0b0830; /* contrasto scuro sul viola */
-      padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700;
-      box-shadow: var(--shadow);
-    }
-
-    /* CARD */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius:16px; padding:18px 18px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(8px);
-      margin: 14px 0;
-    }
-
+    .badge { background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#0b0830; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700; box-shadow: var(--shadow); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius:16px; padding:18px; box-shadow: var(--shadow); backdrop-filter: blur(8px); margin: 14px 0; }
     h2 { margin: 2px 0 8px 0; font-size: 18px; font-weight: 800; letter-spacing:.2px; }
     h3 { margin: 16px 0 8px 0; font-size: 16px; font-weight: 700; }
     p, .muted { color: var(--muted); }
     .muted { font-size: 13px; }
-
-    /* FORM & LAYOUT (allineamento a sinistra) */
     .grid { display:grid; gap: 14px; }
     .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
     @media (max-width: 760px){ .grid-2 { grid-template-columns: 1fr; } }
-
     label { display:block; font-weight:700; margin: 8px 0 6px 0; }
-    input {
-      width: 100%; padding:12px 14px; border-radius:12px;
-      border:1px solid var(--border);
-      background: var(--surface-2); color: var(--text);
-      outline: none;
-    }
+    input { width: 100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background: var(--surface-2); color: var(--text); outline: none; }
     input::placeholder { color: #e2e8ff99; }
-
     .question { margin: 10px 0 14px 0; }
     .q-title { font-weight: 700; }
     .options { display: grid; gap: 10px; margin-top: 10px; }
-
-    .radio {
-      display:flex; gap:10px; align-items:center;
-      padding:10px 12px; border-radius:12px;
-      background: rgba(255,255,255,0.06);
-      border:1px solid var(--border);
-      transition: transform .06s ease, background .2s ease, border-color .2s ease;
-    }
+    .radio { display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:12px; background: rgba(255,255,255,0.06); border:1px solid var(--border); transition: transform .06s ease, background .2s ease, border-color .2s ease; }
     .radio input { transform: scale(1.15); accent-color: var(--accent); }
     .radio:hover { transform: translateY(-1px); background: rgba(255,255,255,0.10); border-color: #b9a7ff; }
-
-    /* BUTTONS */
     .row { display:flex; gap:12px; align-items:center; }
-    .btn {
-      border:0; cursor:pointer; padding: 12px 16px; border-radius: 12px; font-weight:800;
-      color:#0b0830;  /* contrasto scuro su sfondo viola */
-      transition: transform .06s ease, box-shadow .2s ease, filter .2s;
-      box-shadow: var(--shadow);
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    }
-    .btn-outline {
-      background: transparent; color: var(--text);
-      border:1px solid var(--border);
-    }
+    .btn { border:0; cursor:pointer; padding: 12px 16px; border-radius: 12px; font-weight:800; color:#0b0830; transition: transform .06s ease, box-shadow .2s ease, filter .2s; box-shadow: var(--shadow); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .btn-outline { background: transparent; color: var(--text); border:1px solid var(--border); }
     .btn:active { transform: translateY(1px); filter: brightness(.95); }
-
     a.link { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-
     hr { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
-
-    /* ALERT */
-    .alert {
-      padding:12px 14px; border-radius:12px;
-      background: #2a1e63; border: 1px solid #5a47c7; color:#fff;
-    }
+    .alert { padding:12px 14px; border-radius:12px; background: #2a1e63; border: 1px solid #5a47c7; color:#fff; }
   </style>
-
-  <!-- React + ReactDOM + Babel (JSX in-browser) -->
+  <!-- React UMD + Babel -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
   <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -141,20 +76,15 @@
       </div>
       <span class="badge">Assessment PM e-learning</span>
     </div>
-
     <div id="root"></div>
   </div>
 
-  <script type="text/babel">
-    // ============================================================
-    // 🔧 CONFIG: Inserisci qui l'URL pubblico del TUO servizio API
-    // Esempio: const API_BASE = "https://assessment-api-frfc.onrender.com";
-    // ============================================================
-    const API_BASE = "https://assessment-api-frfc.onrender.com";
+  <!-- IMPORTANTE: preset per transpiling e fix style props -->
+  <script type="text/babel" data-presets="env,react">
+    const API_BASE = "https://assessment-api-frfc.onrender.com"; // <-- SOSTITUISCI con il tuo URL API
 
     const { useState, useEffect } = React;
 
-    /* ---------- Token da URL + Validazione ---------- */
     function useTokenValidation() {
       const params = new URLSearchParams(window.location.search);
       const token = params.get('t') || '';
@@ -163,17 +93,14 @@
       useEffect(() => {
         let mounted = true;
         (async () => {
-          if (!token) {
-            setState({ loading:false, ok:false, info:null, error:'Token mancante nel link (?t=...)' });
-            return;
-          }
+          if (!token) { setState({ loading:false, ok:false, info:null, error:'Token mancante nel link (?t=...)' }); return; }
           try {
             const res = await fetch(`${API_BASE}/api/token/${token}`);
             const data = await res.json();
             if (!mounted) return;
             if (data.ok) setState({ loading:false, ok:true, info:data, error:null });
             else setState({ loading:false, ok:false, info:null, error:data.reason || 'Token non valido.' });
-          } catch (e) {
+          } catch {
             if (!mounted) return;
             setState({ loading:false, ok:false, info:null, error:'Errore di validazione token.' });
           }
@@ -184,7 +111,6 @@
       return { token, ...state };
     }
 
-    /* ---------- DOMANDE LOGICA ---------- */
     const logicQuestions = [
       { id: 'q1', text: 'Qual è il numero successivo nella sequenza: 2, 4, 8, 16, ?', options: ['30','32','34','28'] },
       { id: 'q2', text: 'Serie: 1, 1, 2, 3, 5, 8, 13, ?', options: ['18','20','21','13'] },
@@ -196,7 +122,6 @@
       { id: 'q8', text: 'Logica condizionale: "Se piove, porto l’ombrello". Piove. Porto l’ombrello?', options: ['Vero','Falso'] }
     ];
 
-    /* ---------- SCENARI SOFT (A/B/C/D) ---------- */
     const softScenarios = [
       { id:'s1', title:'Gestione del tempo', prompt:'Hai 4 task in scadenze diverse. Cosa fai per prima cosa?', options:[
         {key:'A', label:'Classifico con matrice urgenza/importanza e timeboxing'},
@@ -248,7 +173,6 @@
       ]}
     ];
 
-    /* ---------- UI Helpers ---------- */
     function RadioRow({name, value, onChange, opt}) {
       return (
         <label className="radio">
@@ -264,14 +188,11 @@
       );
     }
 
-    /* ---------- Blocchi ---------- */
     function LogicBlock({ onDone }) {
       const [answers, setAnswers] = useState({});
       const allAnswered = logicQuestions.every(q => answers[q.id]);
 
-      const onSelect = (qid, value) => {
-        setAnswers(a => ({...a, [qid]: value}));
-      };
+      const onSelect = (qid, value) => setAnswers(a => ({...a, [qid]: value}));
 
       return (
         <div className="card">
@@ -292,7 +213,7 @@
               </div>
             </div>
           ))}
-          <div className="row" style="margin-top:10px;">
+          <div className="row" style={{ marginTop: 10 }}>
             <button className="btn btn-primary" disabled={!allAnswered} onClick={() => onDone(answers)}>
               Conferma sezione
             </button>
@@ -307,9 +228,7 @@
       const allAnswered = softScenarios.every(s => answers[s.id]);
       const [sending, setSending] = useState(false);
 
-      const onSelect = (sid, value) => {
-        setAnswers(a => ({...a, [sid]: value}));
-      };
+      const onSelect = (sid, value) => setAnswers(a => ({...a, [sid]: value}));
 
       return (
         <div className="card">
@@ -330,12 +249,12 @@
               </div>
             </div>
           ))}
-          <div className="row" style="margin-top:10px;">
+          <div className="row" style={{ marginTop: 10 }}>
             <button
               className="btn btn-primary"
               disabled={!allAnswered || sending}
               onClick={async ()=>{ setSending(true); await onSubmit(answers); setSending(false); }}
-              >
+            >
               {sending ? 'Invio in corso…' : 'Invia'}
             </button>
             <span className="muted">{allAnswered ? 'Pronto a inviare' : 'Completa tutti gli scenari'}</span>
@@ -344,7 +263,6 @@
       );
     }
 
-    /* ---------- App ---------- */
     function App() {
       const { token, loading, ok, info, error } = useTokenValidation();
       const [step, setStep] = useState(0);
@@ -364,7 +282,6 @@
           meta: {
             durationSec: Math.round((Date.now() - startTs) / 1000),
             userAgent: navigator.userAgent
-            // 👉 tempi rimossi completamente
           }
         };
         const res = await fetch(`${API_BASE}/api/submit`, {
@@ -380,11 +297,7 @@
       };
 
       if (loading) {
-        return (
-          <>
-            <div className="card"><div className="muted">Verifica token in corso…</div></div>
-          </>
-        );
+        return <div className="card"><div className="muted">Verifica token in corso…</div></div>;
       }
 
       if (!ok) {
@@ -406,14 +319,14 @@
               <div className="grid grid-2">
                 <div>
                   <label>Nome e Cognome</label>
-                  <input value={candidate.name} onChange={e => setCandidate(c => ({...c, name: e.target.value}))} placeholder={info?.name || "Es. Maria Rossi"} />
+                  <input value={candidate.name} onChange={e => setCandidate(c => ({...c, name: e.target.value}))} placeholder={(info && info.name) || "Es. Maria Rossi"} />
                 </div>
                 <div>
                   <label>Email (facoltativa)</label>
-                  <input value={candidate.email} onChange={e => setCandidate(c => ({...c, email: e.target.value}))} placeholder={info?.email || "maria.rossi@example.com"} />
+                  <input value={candidate.email} onChange={e => setCandidate(c => ({...c, email: e.target.value}))} placeholder={(info && info.email) || "maria.rossi@example.com"} />
                 </div>
               </div>
-              <div className="row" style="margin-top:12px;">
+              <div className="row" style={{ marginTop: 12 }}>
                 <button className="btn btn-primary" disabled={!canStart} onClick={() => setStep(1)}>Inizia</button>
                 <span className="muted">Durata: ~12–15 minuti</span>
               </div>
@@ -428,9 +341,7 @@
                 setSoft(ans);
                 const out = await sendAll();
                 setResult(out);
-                // apri subito in una nuova scheda
-                if (out?.pdfUrl) window.open(`${API_BASE}${out.pdfUrl}`, '_blank');
-                // mostra anche link locale
+                if (out && out.pdfUrl) window.open(`${API_BASE}${out.pdfUrl}`, '_blank');
                 setStep(3);
               } catch (e) {
                 alert(e.message);
@@ -443,7 +354,7 @@
               <h2>Invio completato</h2>
               <p className="muted">Il report è stato generato.</p>
               <p><a className="link" href={`${API_BASE}${result.pdfUrl}`} target="_blank" rel="noreferrer">Apri il PDF del report</a></p>
-              <div className="row" style="margin-top:8px;">
+              <div className="row" style={{ marginTop: 8 }}>
                 <button className="btn btn-outline" onClick={() => { window.location.href='/' }}>Nuova valutazione</button>
               </div>
             </div>
